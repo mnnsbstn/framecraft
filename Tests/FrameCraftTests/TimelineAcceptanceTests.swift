@@ -54,6 +54,18 @@ final class TimelineAcceptanceTests: XCTestCase {
         XCTAssertEqual(store.currentTime, 4)
     }
 
+    func testSequenceRejectsTheSingleSourceZoomCommand() {
+        let store = StudioStore()
+        store.sourceURL = URL(fileURLWithPath: "/unused/recording.mov")
+        store.project = Project(duration: 4, trimEnd: 4)
+        store.currentTime = 2
+        store.splitClip()
+        let before = store.project
+        store.addZoom()
+        XCTAssertEqual(store.project, before)
+        XCTAssertNil(store.selectedZoom)
+    }
+
     func testMovedPackageReopensWithCameraCursorAndCaptions() async throws {
         let fixture = try await AcceptanceFixture.make()
         defer { fixture.remove() }

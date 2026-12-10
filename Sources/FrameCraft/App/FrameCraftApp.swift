@@ -33,7 +33,7 @@ struct FrameCraftApp: App {
             }
             CommandMenu("Wiedergabe") {
                 Button(studio.isPlaying ? "Pause" : "Abspielen") { studio.togglePlayback() }.keyboardShortcut(.space, modifiers: []).disabled(busy)
-                Button("Zoom hinzufügen") { studio.addZoom() }.keyboardShortcut("z", modifiers: [.command, .shift]).disabled(studio.sourceURL == nil || busy)
+                Button("Zoom hinzufügen") { studio.addZoom() }.keyboardShortcut("z", modifiers: [.command, .shift]).disabled(studio.sourceURL == nil || studio.project.cuts != nil || busy)
             }
         }
         MenuBarExtra(capture.isRecording ? "Aufnahme läuft" : "FrameCraft", systemImage: capture.isRecording ? "record.circle.fill" : "rectangle.inset.filled.and.person.filled") {

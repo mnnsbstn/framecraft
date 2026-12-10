@@ -130,7 +130,7 @@ final class StudioStore: ObservableObject {
     }
 
     func addZoom() {
-        guard sourceURL != nil, project.outputDuration >= 0.3 else { return }
+        guard sourceURL != nil, project.cuts == nil, project.outputDuration >= 0.3 else { return }
         let start = min(max(project.trimStart, currentTime), max(project.trimStart, project.trimEnd - 0.3))
         let z = ZoomRegion(start: start, end: min(project.trimEnd, start + 2.5))
         project.zooms.append(z); selectedZoom = z.id
