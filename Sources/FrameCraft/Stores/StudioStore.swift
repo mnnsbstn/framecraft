@@ -187,33 +187,37 @@ final class StudioStore: ObservableObject {
         Task {
             defer { isLoading = false }
             do {
-                let file = try await ProjectPersistence.shared.read(folder: folder)
-                guard file.project.version == file.project.requiredVersion, file.mediaFilename == URL(fileURLWithPath: file.mediaFilename).lastPathComponent else { throw StudioError.invalidProject }
-                let media = folder.appendingPathComponent(file.mediaFilename)
-                var opened = file.project
-                if var cuts = opened.cuts {
-                    try cuts.validate()
-                    guard cuts.media(in: folder, at: 0) == media,
-                          (0...0.25).contains(opened.padding), (0...100).contains(opened.cornerRadius),
-                          abs(opened.duration - cuts.duration) < 0.0001,
-                          opened.trimStart >= 0, opened.trimEnd <= cuts.duration,
-                          opened.trimStart < opened.trimEnd else { throw StudioError.invalidProject }
-                    for index in cuts.sources.indices {
-                        let url = cuts.media(in: folder, at: index)
-                        try await Self.validateSource(cuts.sources[index].project, media: url)
-                        cuts.sources[index].url = url
-                    }
-                    opened.cuts = cuts
-                } else {
-                    try await Self.validateSource(opened, media: media)
-                }
-                player.pause(); isPlaying = false
-                cutHistory.removeAll(); selectedSegment = nil
-                project = opened; sourceURL = media; projectFolder = folder
-                currentTime = project.trimStart; selectedZoom = nil
-                refreshPreview(); saved = true
+                try await openProject(at: folder)
             } catch { message = error.localizedDescription }
         }
+    }
+
+    func openProject(at folder: URL) async throws {
+        let file = try await ProjectPersistence.shared.read(folder: folder)
+        guard file.project.version == file.project.requiredVersion, file.mediaFilename == URL(fileURLWithPath: file.mediaFilename).lastPathComponent else { throw StudioError.invalidProject }
+        let media = folder.appendingPathComponent(file.mediaFilename)
+        var opened = file.project
+        if var cuts = opened.cuts {
+            try cuts.validate()
+            guard cuts.media(in: folder, at: 0) == media,
+                  (0...0.25).contains(opened.padding), (0...100).contains(opened.cornerRadius),
+                  abs(opened.duration - cuts.duration) < 0.0001,
+                  opened.trimStart >= 0, opened.trimEnd <= cuts.duration,
+                  opened.trimStart < opened.trimEnd else { throw StudioError.invalidProject }
+            for index in cuts.sources.indices {
+                let url = cuts.media(in: folder, at: index)
+                try await Self.validateSource(cuts.sources[index].project, media: url)
+                cuts.sources[index].url = url
+            }
+            opened.cuts = cuts
+        } else {
+            try await Self.validateSource(opened, media: media)
+        }
+        player.pause(); isPlaying = false
+        cutHistory.removeAll(); selectedSegment = nil
+        project = opened; sourceURL = media; projectFolder = folder
+        currentTime = project.trimStart; selectedZoom = nil
+        refreshPreview(); saved = true
     }
 
     static func validateSource(_ project: Project, media: URL) async throws {
