@@ -35,7 +35,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p test-results
-          swift script/report-hosted-capabilities.swift > test-results/hosted-capabilities.json
+          swift script/report-hosted-capabilities.swift | tee test-results/hosted-capabilities.json
           swift test -c release 2>&1 | tee test-results/swift-test.log
       - name: Upload test results
         if: always()
