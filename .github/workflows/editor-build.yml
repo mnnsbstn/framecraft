@@ -36,6 +36,9 @@ jobs:
           set -o pipefail
           mkdir -p test-results
           swift script/report-hosted-capabilities.swift | tee test-results/hosted-capabilities.json
+          swiftc script/hosted-capture-target.swift -o "$RUNNER_TEMP/framecraft-capture-target"
+          export FRAMECRAFT_HOSTED_CAPTURE=1
+          export FRAMECRAFT_CAPTURE_TARGET="$RUNNER_TEMP/framecraft-capture-target"
           swift test -c release 2>&1 | tee test-results/swift-test.log
       - name: Upload test results
         if: always()

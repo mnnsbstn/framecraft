@@ -142,7 +142,13 @@ final class CaptureService: NSObject, ObservableObject {
         }
         guard let rect = RegionSelectionPanel.choose(on: screen, initial: validRegion(for: source)?.rect),
               selectedID == source.id else { return }
-        let region = CaptureRegion(displayID: display.displayID, displaySize: screen.frame.size, rect: rect)
+        selectRegion(rect)
+    }
+
+    func selectRegion(_ rect: CGRect) {
+        guard sessionID == nil, let source = selectedSource, source.kind == .region,
+              let display = source.display else { return }
+        let region = CaptureRegion(displayID: display.displayID, displaySize: display.frame.size, rect: rect)
         selectedRegion = region.isCurrent() ? region : nil
     }
 
