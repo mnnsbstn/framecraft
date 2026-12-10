@@ -1,3 +1,20 @@
+FrameCraft 0.9.1 (18) — GitHub-only acceptance, December 10, 2026
+Source: 90eab08d914bcd808ae234b227b19cfeb7980945
+Run: https://github.com/mnnsbstn/framecraft/actions/runs/48577389663
+macOS 15: 66 tests, zero failures/skips, 47.315 seconds.
+macOS 26: 66 tests, zero failures/skips, 58.242 seconds.
+Four real ScreenCaptureKit tests pass on each: moving/covered window, cursor and click coordinates, same-process window exclusion, selected region. Captured video saved/reopened/exported.
+Both jobs built, packaged, extracted, strictly signature-verified and launched the app. Ad hoc signing only.
+Fixed multi-clip composition asset lifetime (-11800/-12780) and ineffective single-source zoom command in sequences.
+Preview: https://github.com/mnnsbstn/framecraft/actions/runs/48577389663/artifacts/16418304790
+SHA-256 of outer preview ZIP: 8eaddd07b2b4330e2b0a6ffebfbe145dd2c53f9f33e93d2a2c6ed4a12f7cb572
+Artifacts expire March 10, 2027. Source and acceptance record remain in Git.
+No work on the owner's Mac. One hosted display (1024x768, scale 1), no cameras.
+Physical mixed-scale monitor transitions, actual Studio UI, live Retina cursor changes and camera capture/permission/disconnect acceptance remain open. No 1.0 release.
+Details: Release-1.0-Acceptance.md and verification/release-1.0-acceptance.json.
+
+Historical records follow; their version-specific claims are not new acceptance of 0.9.1.
+
 FrameCraft 0.3.0 — smooth camera motion
 Release build, app launch, and strict ad hoc signature verification succeeded.
 17 automated tests, 0 failures; four new camera tests.

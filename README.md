@@ -2,11 +2,11 @@
 
 An independent native macOS app for screen recording, automatic click zooms, smooth cursor movement, and MP4/GIF export. Inspired by the Screen Studio workflow, with its own interface, implementation, and test media.
 
-**Version 0.8.0 · macOS 15+ · Apple Silicon.** New recordings follow system cursor changes, including text, hand and resize pointers. Select a rectangular region on any connected display before recording. An optional webcam overlay can be positioned and resized in the editor. FrameCraft records either monitor in an extended desktop and places click zooms using the mouse-down location. See the [two-display recording and export measurements](docs/Display-Acceptance.md).
+**Version 0.9.1 (build 18) preview · macOS 15+ · Apple Silicon.** Multi-clip editing, manual captions, selectable capture regions, changing cursor shapes and an optional webcam overlay are implemented. The current acceptance work fixes a multi-clip preview/export failure and verifies storage, editing and composition on GitHub-hosted Macs. Version 1.0 remains pending the hardware checks listed in the [acceptance report](docs/Release-1.0-Acceptance.md).
 
 ## Getting started
 
-- [Download the local Apple Silicon build 0.8.0](artifacts/FrameCraft-0.8.0-macos-arm64.zip), extract it, and open FrameCraft.app. The build uses a persistent self-signed local identity, without Developer ID signing or public notarization.
+- [Download the verified 0.9.1 Apple Silicon preview](https://github.com/mnnsbstn/framecraft/actions/runs/48577389663/artifacts/16418304790) (available through March 10, 2027). Sign in to GitHub, download the preview artifact, extract it and its enclosed ZIP, then open FrameCraft.app. This hosted preview is ad hoc signed, without Developer ID signing or public notarization. Replacing a persistently signed installation may require recording permission again. The older [0.8.0 local build](artifacts/FrameCraft-0.8.0-macos-arm64.zip) remains a historical archive.
 - Alternatively, build from source with a configured Xcode installation:
 
 ```sh
@@ -33,14 +33,14 @@ The app interface remains German. The English instructions below refer to these 
 
 ## Multi-clip editing and captions
 
-These controls are available in the 0.9.0 source and the [hosted Apple Silicon preview](https://github.com/mnnsbstn/framecraft/actions/runs/43250524759/artifacts/13959700154) (build 17, available through November 26, 2026; sign in to GitHub to download). Extract the artifact and its enclosed ZIP. The hosted build uses an ad hoc signature. Replacing a persistently signed installation with it can require new recording permissions. To keep that identity, build the source with your existing local signing setup. The packaged 0.8.0 download above predates these controls. [Build record](https://github.com/mnnsbstn/framecraft/actions/runs/43250524759)
+These controls are included in 0.9.1. Use the current preview or build from source. To preserve recording permissions across local updates, keep the same signing identity; the hosted preview does not use your local key.
 
 1. Open a recording or video. Set its trim and desired zoom, cursor and webcam options. Use **Clip hinzufügen …** in the timeline to append videos or saved single-source FrameCraft projects. A saved project carries its separate recording tracks into the edit. The first clip sets the canvas. Background, framing, aspect ratio and master mute remain adjustable.
 2. Scrub to the start of the section to remove and press **Teilen**. Repeat at the end. Select the middle section and choose **Abschnitt entfernen**. Move a selected section with **Nach links** or **Nach rechts**. The curved arrow undoes recent edits during the current session.
 3. Choose **Untertitel bearbeiten …** at the desired timeline position. Add the text, enter its start and end in seconds on the original movie and choose its placement or larger type. Cues on the same original may not overlap. Each use of the same source shares its captions. Caption entry is manual and offline.
 4. Save the project or export MP4/GIF as usual. An edit references original media ranges. The project folder keeps the original videos, separate webcam files and recording metadata, including material cut from the visible timeline. Share the exported movie when only the edited result should be visible.
 
-Packages using a cut list or captions require the 0.9.0 source build. Existing single-source projects can still be opened. Practical save/reopen, playback and export acceptance is pending.
+Packages using a cut list or captions require version 0.9.0 or later; 0.9.1 includes the multi-clip export fix. Existing single-source projects can still be opened. Save/reopen, reordering, undo, source-time metadata and composed MP4/GIF export pass the current automated acceptance.
 
 ## Sharing an export
 
@@ -52,7 +52,7 @@ Start a recording as usual. When macOS supplies the system cursor separately, Fr
 
 If a particular shape is unavailable during editable capture, FrameCraft uses its arrow for those samples. If macOS cannot supply the separate system cursor at the start of capture, ScreenCaptureKit includes the native cursor in the video for that recording. In this mode click zooms remain available, while the cursor itself is part of the video. Apple documents both the scope of the system cursor API and its deprecation. [System cursor](https://developer.apple.com/documentation/appkit/nscursor/currentsystem) · [Hotspot coordinates](https://developer.apple.com/documentation/appkit/nscursor/hotspot)
 
-Projects containing recorded cursor artwork require FrameCraft 0.8.0 or later. Older projects open with their existing cursor behavior. Live cursor changes and export alignment await functional acceptance.
+Projects containing recorded cursor artwork require FrameCraft 0.8.0 or later. Older projects open with their existing cursor behavior. AppKit cursor artwork, hotspots, timestamped changes and scaled export rendering pass automated checks. Live shape changes from other applications on mixed-scale displays remain open.
 
 ## Region recording
 
@@ -60,7 +60,7 @@ Projects containing recorded cursor artwork require FrameCraft 0.8.0 or later. O
 2. Click **Bereich auswählen …** and drag a rectangle over the live desktop. The highlighted outline and dimensions show the selection in logical display points. Drag again to replace it, press Return to confirm, or press Escape to cancel.
 3. Click **Aufnahme starten**. FrameCraft passes the selected rectangle to the screen recorder. Cursor positions and automatic click zooms use the same rectangle. Points outside it are hidden and clicks there are ignored.
 
-Each selection belongs to one display. Output dimensions use that display’s pixel scale and the existing 3840 × 2160 encoding limit. After capture, edit and export the project as usual. Live region capture and cursor alignment on different display scales are awaiting functional testing.
+Each selection belongs to one display. Output dimensions use that display’s pixel scale and the existing 3840 × 2160 encoding limit. After capture, edit and export the project as usual. The current [acceptance report](docs/Release-1.0-Acceptance.md) distinguishes hosted region tests from the remaining physical Retina/multi-monitor checks.
 
 ## Webcam overlay
 
@@ -81,6 +81,8 @@ The local recording includes a separate silent camera movie. Saving a webcam pro
 - Editable projects with background save/load, staged creation, atomic metadata updates, and compatibility with older projects without cursor tracks.
 
 ## Examples and verification
+
+- [Current 1.0 acceptance status, 0.9.1 fixes and hosted test evidence](docs/Release-1.0-Acceptance.md).
 
 - [Reliability — 0.3.3 measurements and failure tests](docs/Reliability.md), [three-minute recording project](examples/FrameCraft-Langzeittest-0.3.3.framecraft), and [Full HD export](examples/FrameCraft-Langzeittest-0.3.3.mp4).
 
@@ -116,7 +118,7 @@ Source, tests, local build instructions, documentation, REA evidence, a Linear s
 
 ## Recording permissions and updates
 
-See [recording permission and update guidance](docs/Recording-Permissions.md) for launch-only mode, safe bundle replacement, and recovery. Version 0.6.0 (build 14) adds optional camera access. The previous functional run on November 8 passed all 44 automated tests. The earlier stable-signing acceptance used a real changed-code update and retained recording permission; recordings before and after the update and a Full HD export passed verification. See the [update test](docs/verification/stable-signing-0.3.2.json).
+See [recording permission and update guidance](docs/Recording-Permissions.md) for launch-only mode, safe bundle replacement, and recovery. Version 0.6.0 (build 14) adds optional camera access. The expanded acceptance suite passes on macOS 15 and macOS 26; see the [current results and limits](docs/Release-1.0-Acceptance.md). The earlier stable-signing acceptance used a real changed-code update and retained recording permission; recordings before and after the update and a Full HD export passed verification. See the [update test](docs/verification/stable-signing-0.3.2.json).
 
 
 Stable local signing is configured and verified on this Mac. See [identity setup and update continuity](docs/Signing-Identity.md). Future builds use the saved identity automatically; older app archives remain available as historical artifacts.

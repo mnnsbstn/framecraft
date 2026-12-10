@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-10",
+  "version": "0.9.1",
+  "build": 18,
+  "source_commit": "90eab08d914bcd808ae234b227b19cfeb7980945",
+  "pull_request": "https://github.com/mnnsbstn/framecraft/pull/2",
+  "workflow_run": "https://github.com/mnnsbstn/framecraft/actions/runs/48577389663",
+  "scope": "GitHub-hosted Macs only. No operations on the owner's Mac.",
+  "configuration": "release",
+  "baseline_tests": 44,
+  "results": [
+    {
+      "os": "macos-15",
+      "system": "macOS 15.8.3",
+      "job": 149261480123,
+      "tests": 66,
+      "failures": 0,
+      "skips": 0,
+      "test_seconds": 47.315
+    },
+    {
+      "os": "macos-26",
+      "job": 149261480680,
+      "tests": 66,
+      "failures": 0,
+      "skips": 0,
+      "test_seconds": 58.242,
+      "system": "Version 26.7.3 (Build 25G342)"
+    }
+  ],
+  "hosted_live_capture": {
+    "tests": 4,
+    "passed_on_both_systems": true,
+    "window_dimensions": [
+      400,
+      300
+    ],
+    "region_dimensions": [
+      60,
+      40
+    ],
+    "accepted_clicks": 2,
+    "ignored_covered_clicks": 1,
+    "click_target": [
+      0.75,
+      0.75
+    ],
+    "coordinate_tolerance": 0.02,
+    "synthetic_mouse_events": true,
+    "physical_monitor_transition": false,
+    "actual_studio_ui": false,
+    "application_exclusion": "Same-process red stand-in window excluded; blue target underneath visible in decoded display recording",
+    "storage_and_export": "Captured window file saved, reopened and exported as HD MP4; output pixels verified"
+  },
+  "hosting": {
+    "screens": 1,
+    "screen_size": [
+      1024,
+      768
+    ],
+    "scale": 1,
+    "cameras": 0,
+    "screen_capture_preflight": true,
+    "permissions_requested": false
+  },
+  "packaging": {
+    "built": true,
+    "archive_extracted": true,
+    "strict_signature_verified": true,
+    "executable_compared": true,
+    "app_launch_succeeded": true,
+    "signing": "ad hoc",
+    "notarized": false
+  },
+  "artifacts": [
+    {
+      "name": "FrameCraft-test-results-macos-15",
+      "url": "https://github.com/mnnsbstn/framecraft/actions/runs/48577389663/artifacts/16420057621",
+      "sha256": "08bec559c172f56c1d7e1c78b15f21fa994d8094cfe16463faae29258788b299",
+      "expires_at": "2027-03-10T15:12:43Z"
+    },
+    {
+      "name": "FrameCraft-test-results-macos-26",
+      "url": "https://github.com/mnnsbstn/framecraft/actions/runs/48577389663/artifacts/16419243150",
+      "sha256": "ba961b8beff00cff7ee03d45f93b5bd562703b4d0b0eac5c0f68f676099c7c7a",
+      "expires_at": "2027-03-10T15:12:43Z"
+    },
+    {
+      "name": "FrameCraft-preview-macos-26",
+      "url": "https://github.com/mnnsbstn/framecraft/actions/runs/48577389663/artifacts/16418559804",
+      "sha256": "c83a7658777894f42f75097c44fa89cc76def22e3fc7899f135d3fbbf6556d23",
+      "expires_at": "2027-03-10T15:12:43Z"
+    },
+    {
+      "name": "FrameCraft-preview-macos-15",
+      "url": "https://github.com/mnnsbstn/framecraft/actions/runs/48577389663/artifacts/16418304790",
+      "sha256": "8eaddd07b2b4330e2b0a6ffebfbe145dd2c53f9f33e93d2a2c6ed4a12f7cb572",
+      "expires_at": "2027-03-10T15:12:43Z"
+    }
+  ],
+  "remaining": [
+    "Physical mixed-scale monitor transitions and selection UI",
+    "Live shape changes from other applications on Retina displays",
+    "Actual camera capture, synchronization, denied access and disconnection",
+    "Actual FrameCraft Studio UI exclusion"
+  ],
+  "historical_evidence_not_rerun": [
+    "docs/Audio-Acceptance.md",
+    "docs/Five-Minute-Test.md",
+    "docs/Display-Acceptance.md"
+  ],
+  "release_1_0_published": false
+}
