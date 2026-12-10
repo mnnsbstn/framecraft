@@ -1,7 +1,7 @@
 name: Build FrameCraft editor
 on:
   push:
-    branches: [main, 'codex/**']
+    branches: [main]
     paths:
       - 'Sources/**'
       - 'script/**'

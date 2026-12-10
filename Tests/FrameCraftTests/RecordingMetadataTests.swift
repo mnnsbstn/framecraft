@@ -29,8 +29,11 @@ final class RecordingMetadataTests: XCTestCase {
 
     @MainActor
     func testMacCursorArtworkRoundTripAndDeduplication() throws {
+        _ = NSApplication.shared
         var recorder = CursorAppearanceRecorder()
-        for cursor in [NSCursor.iBeam, .pointingHand, .resizeLeftRight, .resizeUpDown] {
+        let cursors: [NSCursor] = [NSCursor.iBeam, .pointingHand, .resizeLeftRight, .resizeUpDown]
+        XCTAssertEqual(cursors.count, 4)
+        for cursor in cursors {
             let id = try XCTUnwrap(recorder.record(cursor))
             let appearance = recorder.appearances[id]
             XCTAssertEqual(appearance.hotSpot, cursor.hotSpot)
