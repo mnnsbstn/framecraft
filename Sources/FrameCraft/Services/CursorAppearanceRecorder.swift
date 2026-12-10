@@ -11,6 +11,10 @@ struct CursorAppearanceRecorder {
 
     mutating func currentIndex() -> Int? {
         guard let cursor = NSCursor.currentSystem else { return nil }
+        return record(cursor)
+    }
+
+    mutating func record(_ cursor: NSCursor) -> Int? {
         if cursor === lastCursor { return lastIndex }
         lastCursor = cursor
         lastIndex = nil
