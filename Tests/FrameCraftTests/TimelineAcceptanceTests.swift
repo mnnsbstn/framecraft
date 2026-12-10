@@ -167,6 +167,51 @@ final class TimelineAcceptanceTests: XCTestCase {
         XCTAssertGreaterThan(AcceptanceFixture.pixel(second)[0], 220)
     }
 
+    func testMissingMediaOrUnknownVersionKeepsTheOpenProject() async throws {
+        let fixture = try await AcceptanceFixture.make()
+        defer { fixture.remove() }
+        var edit = project(fixture)
+        let folder = fixture.root.appendingPathComponent("invalid.framecraft")
+        _ = try await ProjectPersistence.shared.save(project: edit, source: fixture.source, folder: folder)
+        let store = StudioStore()
+        store.project = Project(title: "Keep my current work", duration: 7, trimEnd: 7)
+        let previous = store.project
+        edit.version = 999
+        try JSONEncoder().encode(SavedProject(project: edit, mediaFilename: "source.mov"))
+            .write(to: folder.appendingPathComponent("project.json"))
+        do { try await store.openProject(at: folder); XCTFail("Unknown format accepted") } catch {}
+        XCTAssertEqual(store.project, previous)
+        edit.version = edit.requiredVersion
+        try JSONEncoder().encode(SavedProject(project: edit, mediaFilename: "source.mov"))
+            .write(to: folder.appendingPathComponent("project.json"))
+        try FileManager.default.removeItem(at: folder.appendingPathComponent("source.mov"))
+        do { try await store.openProject(at: folder); XCTFail("Missing media accepted") } catch {}
+        XCTAssertEqual(store.project, previous)
+    }
+
+    func testLegacyProjectStillOpensAndMissingCameraRollsBackSave() async throws {
+        let fixture = try await AcceptanceFixture.make()
+        defer { fixture.remove() }
+        let folder = fixture.root.appendingPathComponent("legacy.framecraft")
+        let legacy = Project(duration: 3, trimStart: 0.3, trimEnd: 2.5)
+        _ = try await ProjectPersistence.shared.save(project: legacy, source: fixture.source, folder: folder)
+        let store = StudioStore()
+        try await store.openProject(at: folder)
+        XCTAssertEqual(store.project, legacy)
+        XCTAssertEqual(store.currentTime, 0.3)
+        var edit = project(fixture)
+        edit.cuts?.sources[0].project.webcam = WebcamOverlay(startOffset: 0)
+        edit.cuts?.sources[0].project.version = 2
+        try FileManager.default.removeItem(at: fixture.camera)
+        let incomplete = fixture.root.appendingPathComponent("incomplete.framecraft")
+        do {
+            _ = try await ProjectPersistence.shared.save(project: edit, source: fixture.source, folder: incomplete)
+            XCTFail("Missing camera was accepted")
+        } catch {}
+        XCTAssertFalse(FileManager.default.fileExists(atPath: incomplete.path))
+        XCTAssertFalse(try FileManager.default.contentsOfDirectory(atPath: fixture.root.path).contains { $0.hasPrefix(".framecraft-") })
+    }
+
     func testRejectsBrokenReferencesNestedSequencesAndInvalidCuts() throws {
         let source = CutSource(project: Project(duration: 3, trimEnd: 3), ext: "mov")
         let good = CutList(sources: [source], segments: [CutSegment(sourceID: source.id, start: 0, end: 1)])

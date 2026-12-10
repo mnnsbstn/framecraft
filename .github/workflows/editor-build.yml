@@ -26,6 +26,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Run automated acceptance
+        env:
+          NSUnbufferedIO: 'YES'
         run: |
           set -o pipefail
           mkdir -p test-results
