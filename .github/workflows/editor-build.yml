@@ -1,15 +1,16 @@
 name: Build FrameCraft editor
 on:
   push:
-    branches: [codex/framecraft-timeline]
+    branches: [main, 'codex/**']
     paths:
       - 'Sources/**'
       - 'script/**'
+      - 'Tests/**'
       - 'Package.swift'
       - '.github/workflows/editor-build.yml'
   pull_request:
     branches: [main]
-    paths: ['Sources/**', 'script/**', 'Package.swift', '.github/workflows/editor-build.yml']
+    paths: ['Sources/**', 'Tests/**', 'script/**', 'Package.swift', '.github/workflows/editor-build.yml']
   workflow_dispatch:
 concurrency:
   group: editor-build-${{ github.head_ref || github.ref_name }}
@@ -24,6 +25,18 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Run automated acceptance
+        run: |
+          set -o pipefail
+          mkdir -p test-results
+          swift test 2>&1 | tee test-results/swift-test.log
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: FrameCraft-test-results
+          path: test-results/
+          retention-days: 90
       - name: Build and package without launching
         env:
           FRAMECRAFT_SIGNING_IDENTITY: '-'
@@ -34,4 +47,4 @@ jobs:
         with:
           name: FrameCraft-preview
           path: dist/FrameCraft-preview.zip
-          retention-days: 14
+          retention-days: 90
