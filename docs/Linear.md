@@ -202,3 +202,14 @@ November 12, 2026 · SBSTN-89. Implemented changing cursor shapes for the 0.8.0 
 - SBSTN-93 evaluated private tutorial review and selected explicit sharing of the finished export through the owner's iCloud Drive. The owner chooses recipients, read-only access and revocation. There is no FrameCraft account, link database or automatic upload.
 - SBSTN-84, SBSTN-88, SBSTN-89 and SBSTN-90 retain their outstanding practical checks. No new capture or functional tests were run.
 - SBSTN-94 concerns the optional analysis provider on the user's Mac. The archived environment report identifies an unconfigured Ghidra provider and a separate plist probe I/O error. Installation and diagnostics on that device are deferred. See [the setup record](rea/REA-Nutzung.md).
+
+
+## December 10, 2026 — remote 1.0 acceptance (SBSTN-166)
+
+English translation of the current German Linear update. Version 0.9.1 (build 18) fixes the multi-clip AVFoundation failure found during acceptance by retaining each source asset. The ineffective single-source zoom command is disabled for sequences. PR #2 contains the fix and the verification work.
+
+Both macOS 15 and macOS 26 passed 66 release-configuration tests with no failures or skips, including four actual ScreenCaptureKit recordings. Moving and covering a window preserves captured content; mouse/click targets remain aligned, the covered click is ignored, the recording process's window is excluded, and the selected region is captured at the expected size and color. The captured recording was saved, reopened and exported. Both app packages were extracted, strictly signature-checked and launched.
+
+Multi-clip and caption pipeline acceptance is documented under SBSTN-91/SBSTN-92. SBSTN-84, SBSTN-88, SBSTN-89 and SBSTN-90 retain their explicit physical-display, actual-UI and camera checks. Hosted machines have one scale-1 display and no camera. SBSTN-166 remains open for those results; no 1.0 release was published. Optional REA setup SBSTN-94 remains deferred.
+
+[Evidence, current preview and remaining acceptance](Release-1.0-Acceptance.md) · [CI run](https://github.com/mnnsbstn/framecraft/actions/runs/48577389663). Work remained exclusively on GitHub; no operations on the owner's Mac.

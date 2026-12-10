@@ -1,15 +1,16 @@
 name: Build FrameCraft editor
 on:
   push:
-    branches: [codex/framecraft-timeline]
+    branches: [main]
     paths:
       - 'Sources/**'
       - 'script/**'
+      - 'Tests/**'
       - 'Package.swift'
       - '.github/workflows/editor-build.yml'
   pull_request:
     branches: [main]
-    paths: ['Sources/**', 'script/**', 'Package.swift', '.github/workflows/editor-build.yml']
+    paths: ['Sources/**', 'Tests/**', 'script/**', 'Package.swift', '.github/workflows/editor-build.yml']
   workflow_dispatch:
 concurrency:
   group: editor-build-${{ github.head_ref || github.ref_name }}
@@ -18,20 +19,52 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Run automated acceptance
+        env:
+          NSUnbufferedIO: 'YES'
+        run: |
+          set -o pipefail
+          mkdir -p test-results
+          swift script/report-hosted-capabilities.swift | tee test-results/hosted-capabilities.json
+          swiftc script/hosted-capture-target.swift -o "$RUNNER_TEMP/framecraft-capture-target"
+          export FRAMECRAFT_HOSTED_CAPTURE=1
+          export FRAMECRAFT_CAPTURE_TARGET="$RUNNER_TEMP/framecraft-capture-target"
+          swift test -c release 2>&1 | tee test-results/swift-test.log
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: FrameCraft-test-results-${{ matrix.os }}
+          path: test-results/
+          retention-days: 90
       - name: Build and package without launching
         env:
           FRAMECRAFT_SIGNING_IDENTITY: '-'
         run: |
           bash script/build_and_run.sh --build
           ditto -c -k --keepParent dist/FrameCraft.app dist/FrameCraft-preview.zip
+          mkdir dist/unpacked
+          ditto -x -k dist/FrameCraft-preview.zip dist/unpacked
+          codesign --verify --deep --strict dist/unpacked/FrameCraft.app
+          cmp dist/FrameCraft.app/Contents/MacOS/FrameCraft dist/unpacked/FrameCraft.app/Contents/MacOS/FrameCraft
+      - name: Launch the packaged app
+        run: |
+          bash script/build_and_run.sh --launch
+          sleep 5
+          pgrep -x FrameCraft
+          pkill -TERM -x FrameCraft
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: FrameCraft-preview
+          name: FrameCraft-preview-${{ matrix.os }}
           path: dist/FrameCraft-preview.zip
-          retention-days: 14
+          retention-days: 90

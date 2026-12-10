@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.1 preview — December 10, 2026
+
+- Fix multi-clip preview and export by retaining the original video and webcam assets while assembling the composition.
+- Disable the single-source add-zoom command for a multi-clip sequence, where it previously created unused global zooms.
+- Add release-configuration acceptance for editing, source-time metadata, portable project storage, failure recovery, mixed audio, cursor artwork, captions, webcam composition, MP4 and GIF.
+- Test real recording with separate fixture windows on GitHub-hosted Macs, with explicit opt-in so ordinary local tests never record the desktop.
+- Run macOS 15 and macOS 26 CI with preserved test logs, archive extraction, strict signature checks and packaged-app launch.
+- Document remaining physical camera and mixed-scale display acceptance. [Results and download](docs/Release-1.0-Acceptance.md). No 1.0 release has been published.
+
 ## 0.9.0 source — November 12, 2026
 
 - Append movies and saved single-source projects to a timeline. Split at the playhead, remove an interior section, move sections and undo edits.

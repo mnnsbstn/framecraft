@@ -23,6 +23,7 @@ struct EditedMovie {
         var instructions: [WebcamInstruction] = []
         var position = CMTime.zero
         var inputs: [UUID: Input] = [:]
+        defer { withExtendedLifetime(inputs) {} }
         for clip in cuts.segments {
             try Task.checkCancellation()
             if inputs[clip.sourceID] == nil {
@@ -75,6 +76,10 @@ struct EditedMovie {
     private static func time(_ seconds: Double) -> CMTime { CMTime(seconds: seconds, preferredTimescale: 60000) }
 
     private struct Input {
+        // AVAssetTrack does not retain its asset. Keep both movies alive until every
+        // source range has been inserted into the resulting composition.
+        let asset: AVURLAsset
+        var cameraAsset: AVURLAsset?
         let video: AVAssetTrack
         let videoRange: CMTimeRange
         var audio: [(track: AVAssetTrack, range: CMTimeRange)] = []
@@ -84,6 +89,7 @@ struct EditedMovie {
         init(_ source: CutSource, canvas: CGRect, style: Project) async throws {
             guard let url = source.url else { throw StudioError.invalidProject }
             let original = AVURLAsset(url: url)
+            asset = original
             guard let primary = try await original.loadTracks(withMediaType: .video).first else { throw RenderError.missingVideo }
             video = primary
             videoRange = try await primary.load(.timeRange)
@@ -103,6 +109,7 @@ struct EditedMovie {
             var cameraTransform = CGAffineTransform.identity
             if let overlay, overlay.enabled {
                 let camera = AVURLAsset(url: WebcamOverlay.movie(for: url))
+                cameraAsset = camera
                 guard let track = try await camera.loadTracks(withMediaType: .video).first else { throw RenderError.missingVideo }
                 inset = (track, try await track.load(.timeRange), EditedMovie.time(overlay.startOffset))
                 cameraTransform = try await track.load(.preferredTransform)

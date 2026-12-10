@@ -142,7 +142,13 @@ final class CaptureService: NSObject, ObservableObject {
         }
         guard let rect = RegionSelectionPanel.choose(on: screen, initial: validRegion(for: source)?.rect),
               selectedID == source.id else { return }
-        let region = CaptureRegion(displayID: display.displayID, displaySize: screen.frame.size, rect: rect)
+        selectRegion(rect)
+    }
+
+    func selectRegion(_ rect: CGRect) {
+        guard sessionID == nil, let source = selectedSource, source.kind == .region,
+              let display = source.display else { return }
+        let region = CaptureRegion(displayID: display.displayID, displaySize: display.frame.size, rect: rect)
         selectedRegion = region.isCurrent() ? region : nil
     }
 
@@ -409,10 +415,8 @@ final class CaptureService: NSObject, ObservableObject {
         let windowMatches = source.window == nil || (top?[kCGWindowNumber as String] as? UInt32) == source.window?.windowID
         let visible = bounds.contains(location) && !ownWindow && windowMatches
         let appearance = visible && cursorCaptureSize != nil ? cursorRecorder.currentIndex() : nil
-        return CursorSample(time: time,
-                            x: min(1, max(0, (location.x - bounds.minX) / bounds.width)),
-                            y: min(1, max(0, (location.y - bounds.minY) / bounds.height)),
-                            visible: visible, appearance: appearance)
+        return CaptureCoordinates.sample(time: time, location: location, bounds: bounds,
+                                         occluded: ownWindow || !windowMatches, appearance: appearance)
     }
 
     private func sampleMouse() {
