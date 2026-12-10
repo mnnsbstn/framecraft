@@ -17,13 +17,6 @@ final class CompositionAcceptanceTests: XCTestCase {
         let movie = try await EditedMovie.prepare(source: fixture.source, project: project)
         let duration = try await movie.asset.load(.duration)
         let tracks = try await movie.asset.load(.tracks)
-        print("Composition tracks", tracks.map { ($0.trackID, $0.mediaType.rawValue) })
-        print("Composition frame", movie.composition.frameDuration, "render", movie.composition.renderSize,
-              "scale", movie.composition.renderScale, "timing", movie.composition.sourceTrackIDForFrameTiming,
-              "compositor", String(describing: movie.composition.customVideoCompositorClass))
-        for instruction in movie.composition.instructions {
-            print("Instruction", instruction.timeRange, "requires", String(describing: instruction.requiredSourceTrackIDs))
-        }
         XCTAssertTrue(movie.composition.isValid(for: tracks, assetDuration: duration,
             timeRange: CMTimeRange(start: .zero, duration: duration), validationDelegate: nil))
         _ = try await AcceptanceFixture.frame(movie.asset, at: 0.5, composition: movie.composition)

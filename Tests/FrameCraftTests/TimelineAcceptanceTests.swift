@@ -123,7 +123,13 @@ final class TimelineAcceptanceTests: XCTestCase {
             let frame = try await AcceptanceFixture.frame(output, at: t)
             let pixel = AcceptanceFixture.pixel(frame)
             XCTAssertGreaterThan(pixel[channel], 220, "\(pixel) at \(t)")
-            XCTAssertLessThan(pixel[(channel + 1) % 3], 25)
+            let sourceTime = t < 1 ? t + 2 : t - 1
+            let reference = try await AcceptanceFixture.frame(AVURLAsset(url: fixture.source), at: sourceTime)
+            let expected = AcceptanceFixture.pixel(reference)
+            for component in 0..<3 {
+                XCTAssertEqual(Double(pixel[component]), Double(expected[component]), accuracy: 10,
+                               "Color changed after cutting at \(t)")
+            }
             let samples = try await AcceptanceFixture.pcm(destination, start: t)
             XCTAssertGreaterThan(samples.count, 20000)
             XCTAssertEqual(AcceptanceFixture.frequency(samples), frequency, accuracy: 12)

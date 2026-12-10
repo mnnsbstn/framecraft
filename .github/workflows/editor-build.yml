@@ -19,7 +19,11 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -31,12 +35,12 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p test-results
-          swift test 2>&1 | tee test-results/swift-test.log
+          swift test -c release 2>&1 | tee test-results/swift-test.log
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: FrameCraft-test-results
+          name: FrameCraft-test-results-${{ matrix.os }}
           path: test-results/
           retention-days: 90
       - name: Build and package without launching
@@ -45,8 +49,14 @@ jobs:
         run: |
           bash script/build_and_run.sh --build
           ditto -c -k --keepParent dist/FrameCraft.app dist/FrameCraft-preview.zip
+      - name: Launch the packaged app
+        run: |
+          bash script/build_and_run.sh --launch
+          sleep 5
+          pgrep -x FrameCraft
+          pkill -TERM -x FrameCraft
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: FrameCraft-preview
+          name: FrameCraft-preview-${{ matrix.os }}
           path: dist/FrameCraft-preview.zip
           retention-days: 90

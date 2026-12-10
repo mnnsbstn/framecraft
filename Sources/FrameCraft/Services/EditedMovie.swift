@@ -23,6 +23,7 @@ struct EditedMovie {
         var instructions: [WebcamInstruction] = []
         var position = CMTime.zero
         var inputs: [UUID: Input] = [:]
+        defer { withExtendedLifetime(inputs) {} }
         for clip in cuts.segments {
             try Task.checkCancellation()
             if inputs[clip.sourceID] == nil {
