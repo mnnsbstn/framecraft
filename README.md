@@ -1,6 +1,12 @@
 # FrameCraft
 
-An independent native macOS app for screen recording, automatic click zooms, smooth cursor movement, and MP4/GIF export. Inspired by the Screen Studio workflow, with its own interface, implementation, and test media.
+**Record your Mac screen and zoom in automatically where you click.**<br>
+FrameCraft smooths cursor movement and exports recordings as MP4 videos or GIFs. This native macOS app takes inspiration from Screen Studio and has its own interface, code and test media.
+
+[![View on GitHub](https://img.shields.io/badge/View_on-GitHub-181717?logo=github&logoColor=white)](https://github.com/mnnsbstn/framecraft)
+[![GitHub Stars](https://img.shields.io/github/stars/mnnsbstn/framecraft?style=social&label=Stars)](https://github.com/mnnsbstn/framecraft/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/mnnsbstn/framecraft?style=social&label=Fork)](https://github.com/mnnsbstn/framecraft/forks)
+![License not specified](https://img.shields.io/badge/license-not_specified-707780)
 
 **Version 0.9.1 (build 18) preview · macOS 15+ · Apple Silicon.** Multi-clip editing, manual captions, selectable capture regions, changing cursor shapes and an optional webcam overlay are implemented. The current acceptance work fixes a multi-clip preview/export failure and verifies storage, editing and composition on GitHub-hosted Macs. Version 1.0 remains pending the hardware checks listed in the [acceptance report](docs/Release-1.0-Acceptance.md).
 
