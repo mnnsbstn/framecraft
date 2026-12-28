@@ -6,7 +6,7 @@ FrameCraft smooths cursor movement and exports recordings as MP4 videos or GIFs.
 [![View on GitHub](https://img.shields.io/badge/View_on-GitHub-181717?logo=github&logoColor=white)](https://github.com/mnnsbstn/framecraft)
 [![GitHub Stars](https://img.shields.io/github/stars/mnnsbstn/framecraft?style=social&label=Stars)](https://github.com/mnnsbstn/framecraft/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/mnnsbstn/framecraft?style=social&label=Fork)](https://github.com/mnnsbstn/framecraft/forks)
-![License not specified](https://img.shields.io/badge/license-not_specified-707780)
+[![MIT License](https://img.shields.io/github/license/mnnsbstn/framecraft?color=409c51)](LICENSE)
 
 **Version 0.9.1 (build 18) preview · macOS 15+ · Apple Silicon.** Multi-clip editing, manual captions, selectable capture regions, changing cursor shapes and an optional webcam overlay are implemented. The current acceptance work fixes a multi-clip preview/export failure and verifies storage, editing and composition on GitHub-hosted Macs. Version 1.0 remains pending the hardware checks listed in the [acceptance report](docs/Release-1.0-Acceptance.md).
 
@@ -128,3 +128,7 @@ See [recording permission and update guidance](docs/Recording-Permissions.md) fo
 
 
 Stable local signing is configured and verified on this Mac. See [identity setup and update continuity](docs/Signing-Identity.md). Future builds use the saved identity automatically; older app archives remain available as historical artifacts.
+
+## License
+
+This project is released under the [MIT License](LICENSE).
